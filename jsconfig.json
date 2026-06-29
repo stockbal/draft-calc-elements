@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "moduleResolution": "nodenext",
+    "module": "nodenext",
+    "paths": {
+      "#cds-models/*": [
+        "./@cds-models/*"
+      ],
+      "@sap/cds": [
+        "./node_modules/@cap-js/cds-types"
+      ]
+    },
+    "types": [
+      "@cap-js/cds-types"
+    ]
+  }
+}

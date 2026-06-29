@@ -1,0 +1,45 @@
+{
+  "name": "cds-draft-calc-elements",
+  "version": "1.0.0",
+  "description": "CDS 9 - Draft View - Calculated Elements",
+  "dependencies": {
+    "@cap-js/hana": "^2",
+    "@sap/cds": "^9",
+    "@sap/xssec": "^4",
+    "axios": "^1.18.1",
+    "express": "^5"
+  },
+  "devDependencies": {
+    "@cap-js/cds-typer": ">=0.40",
+    "@cap-js/cds-types": "0.18.0",
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "cds-serve",
+    "build": "mbt build --mtar archive",
+    "build:cf": "npx cds build --production",
+    "postbuild:cf": "npx @cap-js/cds-typer \"*\" --outputDirectory ./gen/srv/@cds-models",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 0"
+  },
+  "private": true,
+  "cds": {
+    "typer": {
+      "useEntitiesProxy": true
+    },
+    "sql": {
+      "native_hana_associations": false,
+      "lock_acquire_timeout": 15
+    },
+    "requires": {
+      "[production]": {
+        "auth": "xsuaa",
+        "db": "hana"
+      }
+    }
+  },
+  "imports": {
+    "#cds-models/*": "./@cds-models/*/index.js"
+  }
+}
